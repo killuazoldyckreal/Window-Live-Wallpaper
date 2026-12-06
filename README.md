@@ -30,6 +30,7 @@ Designed around the Windows 11 raised-desktop window architecture, inspired by t
 - Pause / Resume playback
 - View currently playing wallpaper
 - Open log file
+- Remove Task
 - Exit Neon Wallpaper
 
 ## ⚙️ Requirements
