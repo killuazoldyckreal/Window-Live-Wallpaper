@@ -1,6 +1,15 @@
-# Neon Wallpaper
+<div align="center"><img align="center" src="app-icon.png" alt="Neon Wallpaper logo" width="220">
+<h1>Neon Wallpaper</h1>
+  <a>A lightweight Windows 11 live wallpaper powered by MPV and PowerShell.</a>
 
-A lightweight Windows 11 live wallpaper application powered by **MPV** and **PowerShell**. Set MP4 videos as your desktop wallpaper while keeping desktop icons and normal application windows fully accessible.
+  <a>Set MP4 videos as your desktop background while keeping desktop icons and normal application windows fully accessible.</a>
+  <p>
+    <img src="https://img.shields.io/badge/Platform-Windows%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows 11">
+    <img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell 5.1">
+    <img src="https://img.shields.io/badge/Video%20Engine-MPV-1DB954?style=for-the-badge" alt="MPV">
+    <img src="https://img.shields.io/badge/Format-MP4-8A2BE2?style=for-the-badge" alt="MP4">
+    <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License">
+  </p></div>
 
 Designed around the Windows 11 raised-desktop window architecture, inspired by the desktop integration approach used by [Lively Wallpaper](https://github.com/rocksdanister/lively).
 
