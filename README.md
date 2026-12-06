@@ -13,6 +13,7 @@ Designed around the Windows 11 raised-desktop window architecture, inspired by t
 - **Single Monitor** — Designed to display the wallpaper on the primary monitor.
 - **Persistent Configuration** — Remembers the selected wallpaper between launches.
 - **Lightweight Interface** — Runs in the background without a conventional application window.
+- **Startup Task Setup** — Includes a GUI utility to create a Windows scheduled task for automatic launch.
 
 **Available controls:**
 
@@ -24,13 +25,13 @@ Designed around the Windows 11 raised-desktop window architecture, inspired by t
 
 ## ⚙️ Requirements
 
-| Component        | Requirement             |
-| ---------------- | ----------------------- |
-| Operating System | Windows 11              |
-| PowerShell       | Windows PowerShell 5.1  |
-| Video Engine     | MPV                     |
-| Video Format     | MP4                     |
-| Architecture     | Windows desktop / Win32 |
+| Component | Requirement |
+|---|---|
+| Operating System | Windows 11 |
+| PowerShell | Windows PowerShell 5.1 |
+| Video Engine | MPV |
+| Video Format | MP4 |
+| Architecture | Windows desktop / Win32 |
 
 ### MPV
 
@@ -60,12 +61,29 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File ".\Neon-Wallpaper.p
 
 ## 🔄 Run Automatically at Startup
 
-Neon Wallpaper can be launched automatically using Windows Task Scheduler without displaying a console window.
+The repository now includes **Neon Task Scheduler Creator.exe**, a Windows GUI utility that simplifies creating the scheduled task needed to launch Neon Wallpaper when you sign in.
+
+### Using Neon Task Scheduler Creator
+
+1. Make sure MPV is installed and `Neon-Wallpaper.ps1` is in its permanent location.
+2. Run `Neon Task Scheduler Creator.exe`.
+3. Browse to and select `Neon-Wallpaper.ps1`.
+4. Set the trigger to **At log on**.
+5. Review the task name and settings, then create the task.
+6. Approve the Windows UAC prompt if requested.
+
+The utility configures the task to launch PowerShell in the background using `conhost.exe` and the hidden, non-interactive PowerShell arguments. It uses the currently signed-in Windows account for the task.
+
+> Keep the PowerShell script at the same location after creating the task. If you move or rename it later, update the scheduled task to point to the new path.
+
+### Manual setup (alternative)
+
+You can also configure the task yourself in Windows Task Scheduler:
 
 1. Open **Task Scheduler**.
 2. Select **Create Task**.
-3. Under **Triggers**, add an `At log on` trigger.
-4. Under **Actions**, select `Start a program`.
+3. Under **Triggers**, add an **At log on** trigger.
+4. Under **Actions**, select **Start a program**.
 5. Set **Program/script** to:
 
 ```text
@@ -77,9 +95,8 @@ conhost.exe
 ```text
 --headless powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Path\To\Neon-Wallpaper.ps1"
 ```
-**Don't forget to change the path to the actual location of your powershell script**
 
-7. Save the task.
+Replace the example script path with the actual location of `Neon-Wallpaper.ps1`, then save the task.
 
 Neon Wallpaper will launch in the background when you sign in, without an interactive terminal window.
 
@@ -87,13 +104,13 @@ Neon Wallpaper will launch in the background when you sign in, without an intera
 
 Neon Wallpaper provides a system tray interface for controlling playback.
 
-| Action           | Description                             |
-| ---------------- | --------------------------------------- |
-| Change wallpaper | Select another MP4 video                |
-| Pause playback   | Pause the current wallpaper             |
-| Resume playback  | Resume the current wallpaper            |
-| Open log file    | View application logs                   |
-| Exit             | Stop playback and close the application |
+| Action | Description |
+|---|---|
+| Change wallpaper | Select another MP4 video |
+| Pause playback | Pause the current wallpaper |
+| Resume playback | Resume the current wallpaper |
+| Open log file | View application logs |
+| Exit | Stop playback and close the application |
 
 Left-click the tray icon to open the menu.
 
@@ -105,13 +122,11 @@ Application data is stored in:
 %APPDATA%\Neon-Wallpaper\
 ```
 
-Files:
-
-| File                 | Purpose                            |
-| -------------------- | ---------------------------------- |
-| `settings.json`      | Stores the selected wallpaper path |
-| `Neon-Wallpaper.log` | Application logs                   |
-| `mpv.log`            | MPV playback logs                  |
+| File | Purpose |
+|---|---|
+| `settings.json` | Stores the selected wallpaper path |
+| `Neon-Wallpaper.log` | Application logs |
+| `mpv.log` | MPV playback logs |
 
 ## 🛠️ Technical Implementation
 
@@ -138,18 +153,20 @@ Videos are configured to loop indefinitely.
 
 ### Application Components
 
-| Component              | Technology     |
-| ---------------------- | -------------- |
-| Application logic      | PowerShell 5.1 |
-| Desktop integration    | Win32 API      |
-| Tray interface         | Windows Forms  |
-| Video rendering        | MPV            |
-| Playback communication | MPV IPC        |
-| Configuration          | JSON           |
+| Component | Technology |
+|---|---|
+| Application logic | PowerShell 5.1 |
+| Desktop integration | Win32 API |
+| Tray interface | Windows Forms |
+| Video rendering | MPV |
+| Playback communication | MPV IPC |
+| Configuration | JSON |
+| Startup task utility | Neon Task Scheduler Creator (Windows executable) |
 
 ## 🤝 Contributing
 
 Contributions are welcome!
+
 For major changes, consider opening an issue first to discuss your proposed implementation.
 
 ## 📜 License
